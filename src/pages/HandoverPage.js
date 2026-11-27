@@ -1,5 +1,6 @@
 import { state, atividadesVisiveisParaMim } from '../state/appState.js';
 import { renderActivityCard, updateCardStatusUI } from '../components/ActivityCard.js';
+import { renderResumoAnterior } from '../components/ResumoAnterior.js';
 import { supabase } from '../supabaseClient.js';
 
 let delegationInstalled = false;
@@ -17,6 +18,8 @@ export function renderHandoverPage(container) {
       </div>
     </div>
 
+    <div id="resumo-anterior"></div>
+
     <div class="section-title">Atividades diárias</div>
     <div class="atividades-grid" id="grid-diarias"></div>
 
@@ -32,6 +35,7 @@ export function renderHandoverPage(container) {
     </div>`;
 
   setDateDisplay();
+  renderResumoAnterior(document.getElementById('resumo-anterior'));
   renderGrids();
   updateProgress();
   installDelegation(container);
@@ -162,6 +166,7 @@ async function salvarTudo() {
     const { error } = await supabase.from('handovers').insert(rows);
     if (error) throw error;
     showMsgGlobal('✓ Handover salvo com sucesso!', 'ok');
+    renderResumoAnterior(document.getElementById('resumo-anterior'));
   } catch (e) {
     showMsgGlobal('❌ Erro: ' + e.message, 'err');
   } finally {
