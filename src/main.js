@@ -3,7 +3,7 @@ import { mountLoginPage } from './pages/LoginPage.js';
 import { mountResetPasswordPage } from './pages/ResetPasswordPage.js';
 import { mountAppShell, updateHeaderUser } from './layouts/AppShell.js';
 import { goTab } from './router/viewRouter.js';
-import { state, carregarDadosBase } from './state/appState.js';
+import { state, carregarDadosBase, tabsDisponiveis } from './state/appState.js';
 
 function showLoadingScreen(msg) {
   document.getElementById('app').innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100vh;color:var(--text3);font-size:14px;">${msg}</div>`;
@@ -24,6 +24,7 @@ async function mountAuthenticated(session) {
   }
 
   mountAppShell({
+    tabs: tabsDisponiveis(),
     onTab: (tabId) => goTab(tabId),
     onTrocar: handleTrocar,
     onSair: handleSair,

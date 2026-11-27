@@ -5,6 +5,7 @@ import {
   fetchUsuarioDiretorias,
   fetchAtividadeVisibilidade,
 } from '../auth/authService.js';
+import { CARGOS_GESTAO } from '../data/config.js';
 
 // Estado compartilhado em memória, no estilo do app original — mutado
 // diretamente pelos módulos e seguido de uma chamada explícita de render(),
@@ -12,7 +13,7 @@ import {
 export const state = {
   session: null, // sessão do Supabase Auth (null = deslogado)
   profile: null, // linha correspondente em public.usuarios
-  currentView: 'handover', // 'handover' | 'view' | 'notas' | 'config'
+  currentView: 'handover', // 'handover' | 'view' | 'notas' | 'painel' | 'config'
   viewMode: 'table', // 'table' | 'cards' — aba "Ver handovers"
   formData: {}, // respostas do handover em edição, por atividade
   notas: [],
@@ -64,6 +65,29 @@ export function atividadesVisiveisParaMim(tipo) {
     if (!restritos.length) return true;
     return restritos.includes(state.profile.id);
   });
+}
+
+// ===================== PERMISSÕES / ABAS =====================
+// Quem vê a aba "Painel" (leitura, sem poder editar nada): admin (acesso
+// total) ou alguém com cargo de coordenação/gerência — ver CARGOS_GESTAO
+// em src/data/config.js. Diferente de "is_admin", isso não dá acesso à
+// aba Configurar.
+export function souGestor() {
+  return !!(state.profile?.is_admin || CARGOS_GESTAO.includes(state.profile?.cargo));
+}
+
+// Monta a lista de abas visíveis pro usuário logado — usada por main.js ao
+// montar o AppShell. Mantida aqui (e não dentro do AppShell) porque é
+// regra de permissão, não de layout.
+export function tabsDisponiveis() {
+  const tabs = [
+    { id: 'handover', label: '📋 Registrar handover' },
+    { id: 'view', label: '👁️ Ver handovers' },
+    { id: 'notas', label: '📝 Minhas notas' },
+  ];
+  if (souGestor()) tabs.push({ id: 'painel', label: '📊 Painel' });
+  tabs.push({ id: 'config', label: '⚙️ Configurar' });
+  return tabs;
 }
 
 // ===================== NOTAS (por navegador, por usuário) =====================

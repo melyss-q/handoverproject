@@ -1,15 +1,16 @@
 // Chrome persistente da aplicação autenticada: header, avatar do usuário,
-// abas principais e os 4 painéis de conteúdo + modal de detalhes.
+// abas principais e os painéis de conteúdo + modal de detalhes.
 // Renderizado uma única vez; a troca de aba é feita pelo router alternando
 // a classe "active" nos elementos já existentes (sem recriar o DOM).
-const TABS = [
-  { id: 'handover', label: '📋 Registrar handover' },
-  { id: 'view', label: '👁️ Ver handovers' },
-  { id: 'notas', label: '📝 Minhas notas' },
-  { id: 'config', label: '⚙️ Configurar' },
-];
+//
+// A lista de abas não é mais fixa aqui — quem decide quais abas aparecem é
+// state.tabsDisponiveis() (regra de permissão), e é recebida via o
+// parâmetro "tabs" de mountAppShell. Guardamos os ids numa variável de
+// módulo (TAB_IDS) só pra setActiveTab saber quais elementos existem.
+let TAB_IDS = [];
 
-export function mountAppShell({ onTab, onTrocar, onSair }) {
+export function mountAppShell({ onTab, onTrocar, onSair, tabs }) {
+  TAB_IDS = tabs.map((t) => t.id);
   const root = document.getElementById('app');
   root.innerHTML = `
     <header>
@@ -45,14 +46,11 @@ export function mountAppShell({ onTab, onTrocar, onSair }) {
     </header>
 
     <div class="main-tabs">
-      ${TABS.map((t, i) => `<button class="main-tab ${i === 0 ? 'active' : ''}" id="tab-${t.id}" data-tab="${t.id}">${t.label}</button>`).join('')}
+      ${tabs.map((t, i) => `<button class="main-tab ${i === 0 ? 'active' : ''}" id="tab-${t.id}" data-tab="${t.id}">${t.label}</button>`).join('')}
     </div>
 
     <main>
-      <div class="panel active" id="panel-handover"></div>
-      <div class="panel" id="panel-view"></div>
-      <div class="panel" id="panel-notas"></div>
-      <div class="panel" id="panel-config"></div>
+      ${tabs.map((t, i) => `<div class="panel ${i === 0 ? 'active' : ''}" id="panel-${t.id}"></div>`).join('')}
     </main>
 
     <div class="modal-bg" id="modal">
@@ -92,7 +90,7 @@ export function updateHeaderUser(profile) {
 }
 
 export function setActiveTab(tabId) {
-  ['handover', 'view', 'notas', 'config'].forEach((t) => {
+  TAB_IDS.forEach((t) => {
     document.getElementById('tab-' + t)?.classList.toggle('active', t === tabId);
     document.getElementById('panel-' + t)?.classList.toggle('active', t === tabId);
   });

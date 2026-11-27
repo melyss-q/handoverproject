@@ -4,6 +4,7 @@ import { setActiveTab } from '../layouts/AppShell.js';
 import { renderHandoverPage } from '../pages/HandoverPage.js';
 import { renderVerPage } from '../pages/VerPage.js';
 import { renderNotasPage } from '../pages/NotasPage.js';
+import { renderPainelPage } from '../pages/PainelPage.js';
 import { renderConfigPage } from '../pages/ConfigPage.js';
 import { state } from '../state/appState.js';
 
@@ -11,6 +12,7 @@ const RENDERERS = {
   handover: renderHandoverPage,
   view: renderVerPage,
   notas: renderNotasPage,
+  painel: renderPainelPage,
   config: renderConfigPage,
 };
 

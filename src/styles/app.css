@@ -342,6 +342,27 @@ main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
 .resumo-item-pessoas { font-size: 12px; color: var(--text3); margin-top: 4px; }
 .resumo-loading { font-size: 13px; color: var(--text3); padding: .75rem 0; font-weight: 500; }
 
+/* ===================== PAINEL DE GESTAO ===================== */
+.painel-escopo { font-size: 12px; color: var(--text3); font-weight: 600; margin-bottom: 1rem; }
+.painel-escopo strong { color: var(--text2); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.kpi-tile {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+.kpi-num { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.1; }
+.kpi-label { font-size: 11.5px; color: var(--text3); font-weight: 600; margin-top: 4px; }
+.kpi-tile.kpi-green .kpi-num { color: var(--green); }
+.kpi-tile.kpi-amber .kpi-num { color: var(--amber); }
+.kpi-tile.kpi-red .kpi-num { color: var(--red); }
+.painel-lista { display: flex; flex-direction: column; gap: .6rem; }
+
 /* ===================== FORM DENTRO DO CARD ===================== */
 .ativ-form { display: flex; flex-direction: column; gap: .8rem; }
 .fg { display: flex; flex-direction: column; gap: 5px; }

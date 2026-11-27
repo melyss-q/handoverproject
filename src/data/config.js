@@ -19,9 +19,17 @@ export const CORES_DISPONIVEIS = [
 // Configurar → Gestão da equipe (não é mais definido no cadastro inicial).
 export const TURNOS = ['MANHÃ', 'TARDE', 'NOITE', 'PERÍODO COMPLETO'];
 
-// Cargo é só informativo (não afeta permissões — quem administra o sistema
-// é controlado pelo campo separado "is_admin", editável na mesma tela).
+// Cargo é majoritariamente informativo — quem administra o sistema (vê e
+// edita a aba Configurar) continua sendo controlado pelo campo separado
+// "is_admin". A única exceção é CARGOS_GESTAO logo abaixo: esses cargos
+// desbloqueiam a aba "Painel" (leitura, sem poder de edição), mesmo sem
+// ser admin.
 export const CARGOS = ['APRENDIZ', 'ASSISTENTE', 'AUXILIAR', 'ANALISTA', 'COORDENADOR', 'GERENTE'];
+
+// Cargos que, além do admin, enxergam a aba "Painel" — visão consolidada
+// das diretorias/equipes que a pessoa supervisiona (ver src/state/appState.js
+// → souGestor() e src/pages/PainelPage.js).
+export const CARGOS_GESTAO = ['COORDENADOR', 'GERENTE'];
 
 export const STATUS_MAP = {
   Concluído: { classe: 'status-concluido', badge: '<span class="badge b-green">✅ Concluído</span>' },
