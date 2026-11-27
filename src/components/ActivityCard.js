@@ -1,4 +1,4 @@
-import { diretoriasVisiveisParaMim } from '../state/appState.js';
+import { state, diretoriasVisiveisParaMim } from '../state/appState.js';
 import { badgeFor, classeFor } from './StatusBadge.js';
 import { renderMultiSelect, updateMultiSelect, installMultiSelectDelegation } from './MultiSelect.js';
 
@@ -12,6 +12,21 @@ function equipesDeDiretorias(diretorias, nomesSelecionados) {
   return diretorias
     .filter((d) => nomesSelecionados.includes(d.nome))
     .flatMap((d) => (d.equipes || []).map((e) => e.nome));
+}
+
+// atividade.horario_limite vem do banco como "HH:MM:SS" (coluna `time`) ou
+// null quando a atividade não tem prazo. Só é considerada atrasada se
+// ainda não foi marcada como Concluído.
+function estaAtrasada(atividade, status) {
+  if (!atividade.horario_limite || status === 'Concluído') return false;
+  const [h, m] = atividade.horario_limite.split(':').map(Number);
+  const limite = new Date();
+  limite.setHours(h, m, 0, 0);
+  return new Date() > limite;
+}
+
+function formatarHora(horarioStr) {
+  return (horarioStr || '').slice(0, 5); // "14:00:00" -> "14:00"
 }
 
 // atividade = { id, nome, tipo } vindo de state.atividades (banco). O card
@@ -43,10 +58,23 @@ export function renderActivityCard(atividade, dados, onFieldChange) {
     onFieldChange(atividade.id, 'equipes', vals);
   });
 
+  const atrasada = estaAtrasada(atividade, st);
+
   return `
-  <div class="ativ-card ${classeFor(st)}" id="card-${sid}" data-ativ-id="${sid}">
+  <div class="ativ-card ${classeFor(st)} ${atrasada ? 'ativ-atrasada' : ''}" id="card-${sid}" data-ativ-id="${sid}">
     <div class="ativ-header">
-      <div class="ativ-name">${escapeHtml(atividade.nome)}</div>
+      <div>
+        <div class="ativ-name">${escapeHtml(atividade.nome)}</div>
+        ${
+          atividade.horario_limite
+            ? `<div class="ativ-meta ${atrasada ? 'ativ-meta-atrasada' : ''}" id="ativ-meta-${sid}">${
+                atrasada
+                  ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Atrasada — prazo era ${formatarHora(atividade.horario_limite)}`
+                  : `Prazo: ${formatarHora(atividade.horario_limite)}`
+              }</div>`
+            : ''
+        }
+      </div>
       ${badgeFor(st)}
     </div>
     <div class="ativ-body">
@@ -120,6 +148,22 @@ export function updateCardStatusUI(sid, status) {
   const header = card.querySelector('.ativ-header');
   const oldBadge = header?.querySelector('.badge');
   if (oldBadge) oldBadge.outerHTML = badgeFor(status);
+
+  // Reflete imediatamente se a atividade deixou (ou não) de estar
+  // atrasada ao trocar o status — sem isso, marcar como Concluído só
+  // tiraria a etiqueta "Atrasada" depois de um re-render completo.
+  const atividade = state.atividades.find((a) => a.id === sid);
+  if (atividade?.horario_limite) {
+    const atrasada = estaAtrasada(atividade, status);
+    card.classList.toggle('ativ-atrasada', atrasada);
+    const meta = document.getElementById('ativ-meta-' + sid);
+    if (meta) {
+      meta.classList.toggle('ativ-meta-atrasada', atrasada);
+      meta.innerHTML = atrasada
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Atrasada — prazo era ${formatarHora(atividade.horario_limite)}`
+        : `Prazo: ${formatarHora(atividade.horario_limite)}`;
+    }
+  }
 }
 
 // Ao trocar a diretoria selecionada, atualiza as opções do multiselect de

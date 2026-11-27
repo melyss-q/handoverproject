@@ -11,6 +11,7 @@ import {
   criarAtividade,
   renomearAtividade,
   removerAtividade,
+  atualizarAtividade,
   setUsuarioDiretorias,
   setAtividadeVisibilidade,
 } from '../auth/authService.js';
@@ -394,6 +395,11 @@ function renderListaAtividades(tipo, wrapId) {
             </button>
           </div>
         </div>
+        <div style="width:100%;display:flex;align-items:center;gap:8px;">
+          <label style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;">Prazo</label>
+          <input type="time" data-horario-ativ="${a.id}" value="${(a.horario_limite || '').slice(0, 5)}" style="width:auto;padding:4px 8px;font-size:12px;">
+          <span style="font-size:11px;color:var(--text3);">Se vazio, essa atividade não tem horário-limite.</span>
+        </div>
         <div style="width:100%;">
           <label style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px;">Visível para</label>
           <div data-visibilidade-ativ="${a.id}">${renderCheckboxList(
@@ -412,6 +418,19 @@ function renderListaAtividades(tipo, wrapId) {
   });
   wrap.querySelectorAll('[data-remove-ativ]').forEach((btn) => {
     btn.addEventListener('click', () => removerAtividadeConfirm(btn.dataset.removeAtiv));
+  });
+  wrap.querySelectorAll('[data-horario-ativ]').forEach((el) => {
+    el.addEventListener('change', async () => {
+      const atividadeId = el.dataset.horarioAtiv;
+      const horario = el.value || null; // "" quando a pessoa limpa o campo
+      try {
+        await atualizarAtividade(atividadeId, { horario_limite: horario });
+        const atividade = state.atividades.find((a) => a.id === atividadeId);
+        if (atividade) atividade.horario_limite = horario;
+      } catch (e) {
+        alert('Erro ao salvar o prazo: ' + e.message);
+      }
+    });
   });
   wrap.querySelectorAll('[data-visibilidade-ativ]').forEach((el) => {
     el.addEventListener('change', async () => {

@@ -124,6 +124,14 @@ export async function removerAtividade(id) {
   if (error) throw error;
 }
 
+// Atualização genérica de campos da atividade — usada hoje só pelo
+// horário-limite (ver Configurar → Atividades), mas serve pra qualquer
+// campo futuro sem precisar de uma função nova por campo.
+export async function atualizarAtividade(id, campos) {
+  const { error } = await supabase.from('atividades').update(campos).eq('id', id);
+  if (error) throw error;
+}
+
 // ===================== ESCOPOS (diretorias por pessoa / visibilidade de atividade) =====================
 // Convenção usada em toda a aplicação: se uma pessoa/atividade não tem
 // NENHUMA linha nessas tabelas, ela é tratada como "sem restrição" (vê

@@ -78,15 +78,17 @@ export function souGestor() {
 
 // Monta a lista de abas visíveis pro usuário logado — usada por main.js ao
 // montar o AppShell. Mantida aqui (e não dentro do AppShell) porque é
-// regra de permissão, não de layout.
+// regra de permissão, não de layout. Os rótulos não levam mais emoji na
+// frente — o ícone de cada aba agora é um SVG escolhido pelo AppShell
+// (ver ICONS em src/layouts/AppShell.js), não texto embutido no label.
 export function tabsDisponiveis() {
   const tabs = [
-    { id: 'handover', label: '📋 Registrar handover' },
-    { id: 'view', label: '👁️ Ver handovers' },
-    { id: 'notas', label: '📝 Minhas notas' },
+    { id: 'handover', label: 'Registrar handover' },
+    { id: 'view', label: 'Ver handovers' },
+    { id: 'notas', label: 'Minhas notas' },
   ];
-  if (souGestor()) tabs.push({ id: 'painel', label: '📊 Painel' });
-  tabs.push({ id: 'config', label: '⚙️ Configurar' });
+  if (souGestor()) tabs.push({ id: 'painel', label: 'Painel' });
+  tabs.push({ id: 'config', label: 'Configurações' });
   return tabs;
 }
 

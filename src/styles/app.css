@@ -162,21 +162,40 @@ header {
 .btn:disabled { opacity: .55; cursor: default; }
 
 /* ===================== TABS PRINCIPAIS ===================== */
+/* A barra ocupa a largura toda e fica dividida em duas seções: as abas
+   principais à esquerda (.main-tabs-primary) e a aba de configurações
+   isolada à direita (.main-tabs-secondary), separadas por uma divisória
+   vertical (.main-tabs-divider). */
 .main-tabs {
-  display: flex; gap: 2px;
+  display: flex; align-items: center; justify-content: space-between;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   padding: 0 1.5rem;
 }
+.main-tabs-primary { display: flex; gap: 2px; }
 .main-tab {
+  display: flex; align-items: center; gap: 7px;
   padding: 14px 16px; font-size: 13px; font-weight: 600;
   color: var(--text3); cursor: pointer; border: none;
   background: transparent; border-bottom: 2px solid transparent;
   transition: all .15s; margin-bottom: -1px; font-family: inherit;
   letter-spacing: -.01em;
 }
+.main-tab svg { flex-shrink: 0; }
 .main-tab:hover { color: var(--text2); }
 .main-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.main-tabs-secondary { display: flex; align-items: center; gap: 14px; }
+.main-tabs-divider { width: 1px; height: 22px; background: var(--border); }
+.main-tab-settings {
+  border-bottom: none; margin-bottom: 0;
+  padding: 7px 14px;
+  border-radius: var(--rsm);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+}
+.main-tab-settings:hover { background: var(--surface3); color: var(--text2); }
+.main-tab-settings.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent-light); }
 
 main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
 .panel { display: none; }
@@ -292,6 +311,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
 .ativ-card.status-pendente   { border-left: 4px solid var(--amber); }
 .ativ-card.status-bloqueado  { border-left: 4px solid var(--red); }
 .ativ-card.status-nao-iniciada { border-left: 4px solid var(--border2); }
+.ativ-card.ativ-atrasada { border-left: 4px solid var(--red); }
 .ativ-header {
   display: flex; align-items: center; justify-content: space-between; gap: .6rem;
   padding: 1rem 1.1rem;
@@ -299,7 +319,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
   border-bottom: 1px solid var(--border);
 }
 .ativ-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
-.ativ-meta { font-size: 11px; color: var(--text3); margin-top: 3px; }
+.ativ-meta { font-size: 11px; color: var(--text3); margin-top: 3px; display: flex; align-items: center; gap: 4px; }
+.ativ-meta-atrasada { color: var(--red-light); font-weight: 700; }
 .ativ-body { padding: 1rem 1.1rem 1.1rem; }
 .empty-inline { color: var(--text3); font-size: 13px; padding: .5rem 0; font-weight: 500; }
 
