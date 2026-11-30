@@ -404,17 +404,38 @@ input[readonly], textarea[readonly] {
   color: var(--green-light);
   cursor: default;
 }
-.fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+/* Duas colunas lado a lado (ex: Diretoria/Equipe, Pendente/Impedimentos).
+   Antes, cada .fg (label+campo) era um bloco só dentro da sua própria
+   coluna — se um dos dois labels quebrava em 2 linhas e o outro não, os
+   campos abaixo ficavam desalinhados (começando em alturas diferentes).
+   Com `.fg` virando "display:contents" aqui dentro, os filhos de cada
+   .fg (label e campo) passam a ser itens diretos deste grid, e o
+   grid-auto-flow:column garante: linha 1 = os dois labels (sempre na
+   mesma altura, por maior que um deles seja), linha 2 = os dois campos
+   (sempre alinhados no topo, texto curto ou longo no label não importa). */
+.fg-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  grid-auto-flow: column;
+  gap: 5px .65rem;
+  align-items: start;
+}
+.fg-row > .fg { display: contents; }
 
 /* ===================== STATUS SELECTOR ===================== */
-.status-sel { display: flex; gap: 6px; flex-wrap: wrap; }
+/* 3 colunas de largura igual, sempre na mesma fileira — evita o efeito
+   "2 numa linha + 1 sozinho embaixo" que acontecia quando as opções não
+   cabiam lado a lado e quebravam de forma desigual. */
+.status-sel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .status-opt input[type=radio] { display: none; }
 .status-opt label {
-  display: flex; align-items: center; gap: 5px;
-  padding: 6px 11px; border-radius: var(--rsm);
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  width: 100%; text-align: center;
+  padding: 6px 8px; border-radius: var(--rsm);
   border: 1.5px solid var(--border); cursor: pointer;
   font-size: 12px; font-weight: 600; color: var(--text2);
-  transition: all .15s; white-space: nowrap;
+  transition: all .15s;
 }
 .status-opt input:checked + label.lc { background: var(--green-dim); border-color: var(--green); color: var(--green-light); }
 .status-opt input:checked + label.la { background: var(--amber-dim); border-color: var(--amber); color: var(--amber-light); }
@@ -743,7 +764,11 @@ hr.md { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
 @media (max-width: 700px) {
   main { padding: 1rem; }
   .atividades-grid { grid-template-columns: 1fr; }
-  .fg-row { grid-template-columns: 1fr; }
+  /* Em telas estreitas as duas colunas do fg-row viram uma só, empilhada
+     — por isso o truque de "display:contents" do fg-row (pensado pra
+     alinhar duas colunas) volta ao empilhamento normal de label+campo. */
+  .fg-row { grid-template-columns: 1fr; grid-auto-flow: row; }
+  .fg-row > .fg { display: flex; flex-direction: column; gap: 5px; }
   header { padding: 0 1rem; }
   .notas-layout { grid-template-columns: 1fr; }
   .date-banner { flex-direction: column; align-items: flex-start; gap: 10px; }
