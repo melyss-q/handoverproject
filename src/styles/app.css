@@ -11,8 +11,8 @@ body {
 /* ===================== HEADER ===================== */
 /* ===================== HEADER ===================== */
 header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--accent);
+  border-bottom: 1px solid rgba(255,255,255,.14);
   padding: 0 1.5rem;
 
   display: flex;
@@ -35,25 +35,45 @@ header {
 
   font-size: 14px;
   font-weight: 700;
-  color: var(--accent);
+  color: #fff;
   letter-spacing: -.02em;
 
   /* IMPORTANTE: evita quebrar layout */
   min-width: 0;
 }
 
-/* NOVA LOGO (IMAGEM) */
+/* LOGO PORTO VALE (versão em branco, pensada pra fundo azul — sem chip
+   de fundo, o próprio arquivo já tem ícone + "PORTO VALE CONSÓRCIO" em
+   branco prontos pra ficar direto sobre a cor do cabeçalho) */
 .logo-img {
-  width: 32px;
-  height: 32px;
+  height: 38px;
+  width: auto;
   object-fit: contain;
   display: block;
 }
 
+/* WORDMARK "GRE" */
+.logo-gre {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+
+/* DIVISÓRIA ENTRE O WORDMARK E O RESTO */
+.logo-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255,255,255,.3);
+  flex-shrink: 0;
+}
+
 /* BADGE */
 .logo-badge {
-  background: var(--accent);
+  background: rgba(255,255,255,.16);
   color: #fff;
+  border: 1px solid rgba(255,255,255,.3);
   border-radius: 6px;
   padding: 3px 8px;
   font-size: 12px;
@@ -66,14 +86,14 @@ header {
 
 /* TEXTO */
 .logo-text {
-  color: var(--text);
+  color: #fff;
   white-space: nowrap;
 }
 
 /* DATA */
 .logo-date {
   font-size: 12px;
-  color: var(--text3);
+  color: rgba(255,255,255,.72);
   font-weight: 500;
   margin-left: 4px;
 
@@ -88,6 +108,17 @@ header {
 
   /* evita sumir */
   flex-shrink: 0;
+}
+
+/* BOTÕES TROCAR/SAIR NO CABEÇALHO AZUL — precisam de contraste próprio,
+   já que .btn-ghost normal foi pensado pra fundo claro */
+.header-right .btn-ghost {
+  color: #fff;
+  border-color: rgba(255,255,255,.4);
+}
+.header-right .btn-ghost:hover {
+  background: rgba(255,255,255,.16);
+  color: #fff;
 }
 
 /* USER */
@@ -770,6 +801,9 @@ hr.md { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
   .fg-row { grid-template-columns: 1fr; grid-auto-flow: row; }
   .fg-row > .fg { display: flex; flex-direction: column; gap: 5px; }
   header { padding: 0 1rem; }
+  /* tela estreita: esconde o wordmark GRE e a divisória, sobra espaço pro
+     essencial (badge + user + botões) */
+  .logo-gre, .logo-divider { display: none; }
   .notas-layout { grid-template-columns: 1fr; }
   .date-banner { flex-direction: column; align-items: flex-start; gap: 10px; }
   .progress-bar { width: 100%; }

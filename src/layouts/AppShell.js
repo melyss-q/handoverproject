@@ -36,7 +36,9 @@ export function mountAppShell({ onTab, onTrocar, onSair, tabs }) {
   root.innerHTML = `
     <header>
       <div class="logo">
-        <img src="/LOGO.png" class="logo-img" id="header-logo-img" alt="Logo">
+        <img src="/logo-porto-vale-full.png" class="logo-img" id="header-logo-img" alt="Porto Vale Consórcio">
+        <span class="logo-gre">GRE</span>
+        <span class="logo-divider"></span>
         <span class="logo-badge">INTELIGÊNCIA COMERCIAL</span>
         <span class="logo-text">Handover Diário</span>
         <span class="logo-date" id="header-date"></span>
@@ -53,7 +55,7 @@ export function mountAppShell({ onTab, onTrocar, onSair, tabs }) {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
           Trocar
         </button>
-        <button class="btn btn-ghost btn-sm" id="btn-sair" title="Sair" style="color:var(--red);border-color:var(--red-dim);">
+        <button class="btn btn-ghost btn-sm" id="btn-sair" title="Sair" style="color:#ffe1e1;border-color:rgba(255,255,255,.4);">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           Sair
         </button>
