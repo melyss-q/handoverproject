@@ -55,10 +55,11 @@ header {
 /* WORDMARK "GRE" */
 .logo-gre {
   color: #fff;
-  font-size: 17px;
+  font-size: 26px;
   font-weight: 800;
-  letter-spacing: .03em;
+  letter-spacing: .01em;
   white-space: nowrap;
+  line-height: 1;
 }
 
 /* DIVISÓRIA ENTRE O WORDMARK E O RESTO */
