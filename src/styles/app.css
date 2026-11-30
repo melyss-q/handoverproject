@@ -240,12 +240,15 @@ main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
 .login-cover {
   flex: 1; min-width: 0;
   background-image: url('/login-cover.jpg');
-  background-size: cover; background-position: center top;
+  /* "left center" em vez de "center top": a arte da capa tem a logo e o
+     texto encostados na esquerda — cortar a partir do centro arriscava
+     cortar bem em cima desse conteúdo */
+  background-size: cover; background-position: left center;
   display: none;
 }
 @media(min-width:800px){ .login-cover { display: block; } }
 .login-panel {
-  width: 100%; max-width: 420px; flex-shrink: 0;
+  width: 100%; max-width: 480px; flex-shrink: 0;
   background: #ffffff;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
