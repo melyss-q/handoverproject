@@ -16,7 +16,7 @@ export const state = {
   currentView: 'handover', // 'handover' | 'view' | 'notas' | 'painel' | 'config'
   viewMode: 'table', // 'table' | 'cards' — aba "Ver handovers"
   formData: {}, // respostas do handover em edição, por atividade
-  notas: [],
+  notas: [], // cache em memória do que fetchNotas() trouxe (ver src/pages/NotasPage.js)
   notaAtual: null,
   viewData: [], // último resultado carregado em "Ver handovers" (p/ abrir modal)
 
@@ -92,27 +92,7 @@ export function tabsDisponiveis() {
   return tabs;
 }
 
-// ===================== NOTAS (por navegador, por usuário) =====================
-function notasKey() {
-  return state.profile ? `hv_notas_${state.profile.id}` : null;
-}
-
-export function carregarNotas() {
-  const key = notasKey();
-  if (!key) {
-    state.notas = [];
-    return;
-  }
-  try {
-    const raw = localStorage.getItem(key);
-    state.notas = raw ? JSON.parse(raw) : [];
-  } catch (e) {
-    state.notas = [];
-  }
-}
-
-export function salvarNotas() {
-  const key = notasKey();
-  if (!key) return;
-  localStorage.setItem(key, JSON.stringify(state.notas));
-}
+// As notas moraram aqui como funções de localStorage até a Fase 5; agora
+// vivem na tabela public.notas do Supabase (ver src/auth/authService.js:
+// fetchNotas/criarNota/atualizarNota/removerNota) e quem carrega/atualiza
+// o cache em state.notas é a própria src/pages/NotasPage.js.

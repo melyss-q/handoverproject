@@ -168,3 +168,46 @@ export async function setAtividadeVisibilidade(atividadeId, usuarioIds) {
     if (insErr) throw insErr;
   }
 }
+
+// ===================== NOTAS =====================
+// Tabela public.notas (ver supabase-migration-fase5-notas.sql). Cada nota
+// tem visibilidade 'privada' (só quem criou vê) ou 'equipe' (qualquer
+// autenticado vê) — RLS garante isso no banco, aqui é só CRUD normal.
+// O select traz junto o nome de quem criou (usuarios(nome)) pra mostrar
+// autoria nos registros de equipe que não são seus.
+export async function fetchNotas() {
+  const { data, error } = await supabase
+    .from('notas')
+    .select('*, usuarios(nome)')
+    .order('updated_at', { ascending: false });
+  if (error) throw error;
+  return data;
+}
+
+export async function criarNota({ titulo, conteudo, visibilidade, usuario_id }) {
+  const { data, error } = await supabase
+    .from('notas')
+    .insert({ titulo, conteudo, visibilidade, usuario_id })
+    .select('*, usuarios(nome)')
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+// updated_at é atualizado aqui mesmo (sem trigger no banco) pra não
+// precisar de outra migração só pra isso.
+export async function atualizarNota(id, campos) {
+  const { data, error } = await supabase
+    .from('notas')
+    .update({ ...campos, updated_at: new Date().toISOString() })
+    .eq('id', id)
+    .select('*, usuarios(nome)')
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function removerNota(id) {
+  const { error } = await supabase.from('notas').delete().eq('id', id);
+  if (error) throw error;
+}

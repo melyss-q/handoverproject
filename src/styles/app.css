@@ -639,7 +639,10 @@ hr.md { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
 }
 .nota-item:hover { background: var(--surface2); }
 .nota-item.active { background: var(--accent-dim); border-left: 3px solid var(--accent); }
-.nota-item-title { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nota-item-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.nota-item-title { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nota-tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; letter-spacing: .02em; }
+.nota-tag-equipe { background: var(--purple-dim); color: var(--purple); }
 .nota-item-date { font-size: 11px; color: var(--text3); margin-top: 2px; font-weight: 500; }
 .nota-item-preview { font-size: 12px; color: var(--text2); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .notas-empty-sidebar { padding: 2rem 1rem; text-align: center; color: var(--text3); font-size: 12px; }
@@ -672,6 +675,14 @@ hr.md { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
   background: var(--surface2);
 }
 .nota-saved-label { font-size: 11px; color: var(--text3); font-weight: 500; }
+.notas-editor-actions {
+  padding: .85rem 1.25rem; border-top: 1px solid var(--border);
+  display: flex; gap: 8px;
+}
+.notas-editor-readonly-hint {
+  padding: .85rem 1.25rem; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--text3); font-weight: 500;
+}
 .nota-no-selection {
   flex: 1; display: flex; align-items: center; justify-content: center;
   flex-direction: column; gap: 12px; color: var(--text3);
